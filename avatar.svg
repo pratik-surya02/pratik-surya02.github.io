@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset=".55" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <radialGradient id="bg" cx=".35" cy=".3" r=".9">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset=".6" stop-color="#0b0d1f"/>
+      <stop offset="1" stop-color="#05060f"/>
+    </radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#a855f7" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="c"><circle cx="200" cy="200" r="192"/></clipPath>
+  </defs>
+  <circle cx="200" cy="200" r="200" fill="url(#bg)"/>
+  <g clip-path="url(#c)">
+    <circle cx="200" cy="205" r="150" fill="url(#glow)"/>
+    <!-- neural network motif -->
+    <g stroke="url(#g)" stroke-width="1.6" opacity=".45">
+      <line x1="62" y1="110" x2="128" y2="74"/><line x1="128" y1="74" x2="214" y2="58"/><line x1="214" y1="58" x2="300" y2="86"/>
+      <line x1="300" y1="86" x2="342" y2="150"/><line x1="62" y1="110" x2="52" y2="196"/><line x1="342" y1="150" x2="350" y2="240"/>
+      <line x1="52" y1="196" x2="78" y2="282"/><line x1="350" y1="240" x2="314" y2="318"/><line x1="78" y1="282" x2="150" y2="336"/>
+      <line x1="150" y1="336" x2="240" y2="344"/><line x1="240" y1="344" x2="314" y2="318"/><line x1="128" y1="74" x2="52" y2="196"/>
+      <line x1="300" y1="86" x2="350" y2="240"/><line x1="78" y1="282" x2="240" y2="344"/>
+    </g>
+    <g fill="#e0e7ff">
+      <circle cx="62" cy="110" r="5"/><circle cx="128" cy="74" r="4"/><circle cx="214" cy="58" r="5"/><circle cx="300" cy="86" r="4"/>
+      <circle cx="342" cy="150" r="5"/><circle cx="52" cy="196" r="4"/><circle cx="350" cy="240" r="4"/><circle cx="78" cy="282" r="5"/>
+      <circle cx="314" cy="318" r="5"/><circle cx="150" cy="336" r="4"/><circle cx="240" cy="344" r="5"/>
+    </g>
+    <!-- orbit -->
+    <ellipse cx="200" cy="206" rx="168" ry="54" fill="none" stroke="url(#g)" stroke-width="3" opacity=".7" transform="rotate(-18 200 206)"/>
+    <circle cx="352" cy="160" r="7" fill="#22d3ee"/>
+  </g>
+  <!-- monogram -->
+  <text x="200" y="250" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="148" font-weight="800" letter-spacing="-6" fill="url(#g)">PS</text>
+  <circle cx="200" cy="200" r="194" fill="none" stroke="url(#g)" stroke-width="8"/>
+</svg>
