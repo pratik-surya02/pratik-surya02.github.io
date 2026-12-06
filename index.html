@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratik Surya · AI / ML & Software Engineer</title>
+<meta name="description" content="Pratik Surya: Computer Science (AI) student at UCSI University building AI systems from model to production. Seeking Software Engineering and AI/ML Engineering internships.">
+<style>
+  :root {
+    --bg: #0b1120; --panel: #111a2e; --panel-2: #16213a; --line: #24314f;
+    --text: #e5e9f2; --muted: #9aa6bf; --accent: #60a5fa; --accent-2: #34d399; --gold: #fbbf24;
+    --radius: 14px; --max: 1080px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(11,17,32,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .logo { font-weight: 700; color: var(--text); letter-spacing: .3px; }
+  nav ul { display: flex; gap: 22px; list-style: none; }
+  nav ul a { color: var(--muted); font-size: 14.5px; }
+  nav ul a:hover { color: var(--text); text-decoration: none; }
+
+  header.hero { padding: 96px 0 72px; }
+  .eyebrow { color: var(--accent-2); font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.1; margin: 10px 0 14px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p.lead { font-size: 19px; color: var(--muted); max-width: 680px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+  .btn.primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+  .btn:hover { text-decoration: none; filter: brightness(1.1); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 52px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .stat b { display: block; font-size: 28px; color: var(--text); }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 30px; margin-bottom: 8px; }
+  section .sub { color: var(--muted); margin-bottom: 32px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
+  .card:hover { border-color: #33466f; }
+  .card h3 { font-size: 19px; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 15px; }
+  .card ul { margin: 12px 0 0 18px; color: var(--muted); font-size: 14.5px; }
+  .card ul li { margin-bottom: 4px; }
+  .card .links { margin-top: auto; padding-top: 18px; display: flex; gap: 16px; font-weight: 600; font-size: 14.5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tag { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--panel-2); color: #c7d2fe; border: 1px solid var(--line); }
+  .badge { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .badge.live { background: rgba(52,211,153,.15); color: var(--accent-2); }
+  .badge.wip { background: rgba(251,191,36,.15); color: var(--gold); }
+  .metric { color: var(--text); font-weight: 600; }
+
+  .timeline { display: grid; gap: 16px; }
+  .job { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+  .job .top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .job h3 { font-size: 18px; }
+  .job .org { color: var(--accent); font-weight: 600; }
+  .job .when { color: var(--muted); font-size: 14px; }
+  .job ul { margin: 10px 0 0 18px; color: var(--muted); font-size: 15px; }
+
+  .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .award { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .award .place { font-size: 30px; font-weight: 800; }
+  .award .place.gold { color: var(--gold); } .award .place.silver { color: #cbd5e1; } .award .place.bronze { color: #d97706; }
+  .award p { color: var(--muted); font-size: 14.5px; }
+  .award h3 { font-size: 16.5px; margin: 4px 0; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .skill-group { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .skill-group h3 { font-size: 15px; color: var(--accent-2); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .edu { display: grid; gap: 14px; }
+  .contact { text-align: center; }
+  .contact .cta { justify-content: center; }
+  footer { text-align: center; color: var(--muted); font-size: 13.5px; padding: 32px 0 48px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    header.hero { padding: 64px 0 48px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Pratik Surya</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">AI / ML &amp; Software Engineering</div>
+    <h1>Hi, I'm Pratik.<br>I build <span>AI systems</span> that ship.</h1>
+    <p class="lead">Computer Science (AI) student at UCSI University with a software engineering foundation from Monash. I take AI from model to production, from PyTorch and NLP to FastAPI services on Docker and AWS. Looking for Software Engineering and AI/ML Engineering internships.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="https://github.com/pratik-surya02">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/pratik-surya02">LinkedIn</a>
+      <a class="btn" href="mailto:pratiksurya02@gmail.com">Email me</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>40%</b><span>less admin overhead from my AI booking agent</span></div>
+      <div class="stat"><b>3</b><span>hackathon podiums: 1st, 2nd, 3rd</span></div>
+      <div class="stat"><b>4</b><span>internships and tech roles</span></div>
+      <div class="stat"><b>99.9%</b><span>uptime on infrastructure I maintained</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Code, results and write-ups are on GitHub.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="badge live">Code on GitHub</span>
+        <h3>Question Pattern Language Model</h3>
+        <p>Unigram, bigram and trigram language models written from scratch, with no NLP libraries, trained on 100K Quora questions to learn how questions are phrased for duplicate-question detection.</p>
+        <ul>
+          <li>Bigram cut perplexity by <span class="metric">19%</span> on 10K held-out questions</li>
+          <li>Trigram hit <span class="metric">30.6%</span> next-word accuracy, 3.5× baseline</li>
+          <li>Found 10 openings start <span class="metric">49.5%</span> of all questions</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">N-gram LMs</span><span class="tag">Laplace smoothing</span><span class="tag">pandas</span></div>
+        <div class="links"><a href="https://github.com/pratik-surya02/question-pattern-language-model">View code →</a></div>
+      </div>
+      <div class="card">
+        <span class="badge live">Code on GitHub</span>
+        <h3>Credit Card Fraud Detection</h3>
+        <p>Imbalance-aware ML pipeline on 283K+ transactions where fraud is under 0.2%, built to catch fraud without freezing genuine customers' cards.</p>
+        <ul>
+          <li>Benchmarked Decision Tree, Logistic Regression and Random Forest</li>
+          <li>Improved model: SMOTE + Random Forest with an F1-optimised threshold</li>
+          <li>K-Means clustering to test whether fraud separates without labels</li>
+        </ul>
+        <div class="tags"><span class="tag">scikit-learn</span><span class="tag">imbalanced-learn</span><span class="tag">SMOTE</span><span class="tag">K-Means</span><span class="tag">seaborn</span></div>
+        <div class="links"><a href="https://github.com/pratik-surya02/credit-card-fraud-detection">View code →</a></div>
+      </div>
+      <div class="card">
+        <span class="badge wip">Final Year Project · In progress</span>
+        <h3>FraudLens AI</h3>
+        <p>Adaptive fraud investigation system that models transactions as a dynamic graph to catch fraud rings that per-transaction models miss.</p>
+        <ul>
+          <li>Temporal graph neural network (GraphSAGE) over transaction graphs</li>
+          <li>Concept-drift detection to trigger retraining</li>
+          <li>Investigation dashboard with SHAP explanations</li>
+        </ul>
+        <div class="tags"><span class="tag">PyTorch Geometric</span><span class="tag">GraphSAGE</span><span class="tag">SHAP</span><span class="tag">Streamlit</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">From AI agents to infrastructure and team leadership.</p>
+    <div class="timeline">
+      <div class="job">
+        <div class="top"><h3>AI &amp; Software Development Intern · <span class="org">UNIRAZAK (UR Impact Department)</span></h3><span class="when">Feb 2026 – Jun 2026</span></div>
+        <ul>
+          <li>Built an AI booking agent that understands plain-English requests and automates scheduling inside the university portal.</li>
+          <li>Added RAG retrieval over operational data with role-based access control, cutting admin request overhead by <span class="metric">40%</span>.</li>
+          <li>Containerised async FastAPI services with Docker, JWT auth and rate-limiting at under <span class="metric">100 ms</span> response time.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="top"><h3>Network &amp; Systems Engineer · <span class="org">Magnifi Machines</span></h3><span class="when">Dec 2024 – Feb 2025</span></div>
+        <ul>
+          <li>Kept multi-node server clusters at <span class="metric">99.9%</span> uptime; configured Cisco networks, speeding up incident response by <span class="metric">20%</span>.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="top"><h3>Technology Director · <span class="org">180 Degrees Consulting KL</span></h3><span class="when">Jun 2024 – Dec 2024</span></div>
+        <ul>
+          <li>Led 2 developers to launch an operations portal used by <span class="metric">10+ teams</span>, speeding up cross-team workflows by 15%.</li>
+          <li>Ran hosting and DNS (95% uptime, 25% faster page loads) and led a UI/UX redesign that lifted engagement by <span class="metric">30%</span>.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="top"><h3>Cloud Application Developer · <span class="org">TheSmartBridge</span></h3><span class="when">Dec 2022 – Feb 2023</span></div>
+        <ul>
+          <li>Built backend microservices and 4 proofs of concept approved by leadership; found AWS savings that cut projected costs by <span class="metric">15%</span>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <h2>Hackathons &amp; Leadership</h2>
+    <p class="sub">Competing, organising and leading.</p>
+    <div class="awards">
+      <div class="award"><div class="place gold">1st</div><h3>Cybersecurity Hackathon</h3><p>Sunway University, Malaysia · Team</p></div>
+      <div class="award"><div class="place silver">2nd</div><h3>Monash Hackathon</h3><p>Melbourne · Team · built a custom LLM to solve staged challenges</p></div>
+      <div class="award"><div class="place bronze">3rd</div><h3>International CTF Hackathon</h3><p>Curtin University Malaysia · Solo · on CTFd</p></div>
+      <div class="award"><div class="place" style="color:var(--accent)">Lead</div><h3>Head of Industry &amp; Academic Dept.</h3><p>UCSI Tech Club (UTC) · Present</p></div>
+      <div class="award"><div class="place" style="color:var(--accent)">VP</div><h3>Vice President</h3><p>Monash Tech School, Monash University</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Tools I've used in internships, projects and hackathons.</p>
+    <div class="skills">
+      <div class="skill-group"><h3>Languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C++</span><span class="tag">SQL</span><span class="tag">JavaScript / TypeScript</span><span class="tag">PHP</span><span class="tag">HTML / CSS</span></div></div>
+      <div class="skill-group"><h3>Machine Learning</h3><div class="tags"><span class="tag">PyTorch</span><span class="tag">PyTorch Geometric</span><span class="tag">TensorFlow</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">GNNs</span><span class="tag">LSTM</span><span class="tag">SHAP</span></div></div>
+      <div class="skill-group"><h3>Generative AI</h3><div class="tags"><span class="tag">LLMs</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">Vector retrieval</span><span class="tag">OpenAI API</span></div></div>
+      <div class="skill-group"><h3>Backend &amp; Cloud</h3><div class="tags"><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Linux</span><span class="tag">Git</span></div></div>
+      <div class="skill-group"><h3>Automation</h3><div class="tags"><span class="tag">Zapier</span><span class="tag">Pipedream</span><span class="tag">WordPress</span><span class="tag">API integrations</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="edu">
+      <div class="job"><div class="top"><h3>Bachelor of Computer Science (Honours) in Artificial Intelligence · <span class="org">UCSI University</span></h3><span class="when">Expected May 2027</span></div></div>
+      <div class="job"><div class="top"><h3>Bachelor of Software Engineering (Honours) · <span class="org">Monash University</span></h3><span class="when">Aug 2022 – May 2025 · transferred to UCSI</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="sub">Open to Software Engineering and AI/ML Engineering internships.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:pratiksurya02@gmail.com">pratiksurya02@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/pratik-surya02">LinkedIn</a>
+      <a class="btn" href="https://github.com/pratik-surya02">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Pratik Surya · Kuala Lumpur, Malaysia</footer>
+
+</body>
+</html>
